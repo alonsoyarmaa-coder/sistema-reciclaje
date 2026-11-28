@@ -20,11 +20,6 @@ import com.iestp.sistemareciclaje.modelo.Cliente;
 import com.iestp.sistemareciclaje.schemas.ClienteDTO;
 import com.iestp.sistemareciclaje.servicio.ClienteService;
 
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.Parameter;
-import io.swagger.v3.oas.annotations.tags.Tag;
-
-@Tag(name = "Clientes", description = "Gestión de clientes del sistema de reciclaje")
 @RestController
 @RequestMapping("/api/clientes")
 public class ClienteController {
@@ -35,7 +30,6 @@ public class ClienteController {
         this.clienteService = clienteService;
     }
 
-    @Operation(summary = "Lista todos los clientes ordenados por nombre")
     @GetMapping
     public List<ClienteDTO> listar() {
         return clienteService.listar()
@@ -44,27 +38,22 @@ public class ClienteController {
                 .collect(Collectors.toList());
     }
 
-    @Operation(summary = "Busca un cliente por su ID")
     @GetMapping("/{id}")
-    public ClienteDTO obtenerPorId(
-            @Parameter(description = "ID del cliente a buscar") @PathVariable Integer id) {
+    public ClienteDTO obtenerPorId(@PathVariable Integer id) {
         return ClienteDTO.fromEntity(clienteService.obtenerPorId(id));
     }
 
-    @Operation(summary = "Registra un nuevo cliente")
     @PostMapping
     public ResponseEntity<Cliente> crear(@RequestBody Cliente cliente) {
         Cliente creado = clienteService.crear(cliente);
         return ResponseEntity.status(HttpStatus.CREATED).body(creado);
     }
 
-    @Operation(summary = "Actualiza los datos de un cliente existente")
     @PutMapping("/{id}")
     public Cliente actualizar(@PathVariable Integer id, @RequestBody Cliente datos) {
         return clienteService.actualizar(id, datos);
     }
 
-    @Operation(summary = "Elimina un cliente (solo si no tiene entregas registradas)")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Integer id) {
         clienteService.eliminar(id);
