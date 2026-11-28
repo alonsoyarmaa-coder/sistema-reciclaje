@@ -2,6 +2,7 @@ package com.iestp.sistemareciclaje.routers;
 
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.iestp.sistemareciclaje.modelo.Cliente;
+import com.iestp.sistemareciclaje.schemas.ClienteDTO;
 import com.iestp.sistemareciclaje.servicio.ClienteService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -35,15 +37,18 @@ public class ClienteController {
 
     @Operation(summary = "Lista todos los clientes ordenados por nombre")
     @GetMapping
-    public List<Cliente> listar() {
-        return clienteService.listar();
+    public List<ClienteDTO> listar() {
+        return clienteService.listar()
+                .stream()
+                .map(ClienteDTO::fromEntity)
+                .collect(Collectors.toList());
     }
 
     @Operation(summary = "Busca un cliente por su ID")
     @GetMapping("/{id}")
-    public Cliente obtenerPorId(
+    public ClienteDTO obtenerPorId(
             @Parameter(description = "ID del cliente a buscar") @PathVariable Integer id) {
-        return clienteService.obtenerPorId(id);
+        return ClienteDTO.fromEntity(clienteService.obtenerPorId(id));
     }
 
     @Operation(summary = "Registra un nuevo cliente")
@@ -66,7 +71,7 @@ public class ClienteController {
         return ResponseEntity.noContent().build();
     }
 
-    // Temporal: se reemplaza por @RestControllerAdvice en las Semanas 8-9
+    // Temporal: se reemplaza por @RestControllerAdvice en la Semana 9
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<Map<String, String>> manejarError(RuntimeException ex) {
         return ResponseEntity.badRequest().body(Map.of("detail", ex.getMessage()));
