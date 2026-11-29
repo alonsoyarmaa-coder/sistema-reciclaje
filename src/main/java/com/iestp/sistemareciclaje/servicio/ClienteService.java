@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.iestp.sistemareciclaje.dao.ClienteRepository;
 import com.iestp.sistemareciclaje.dao.EntregaRepository;
+import com.iestp.sistemareciclaje.excepciones.ClienteNoEncontradoException;
 import com.iestp.sistemareciclaje.modelo.Cliente;
 
 @Service
@@ -25,7 +26,7 @@ public class ClienteService {
 
     public Cliente obtenerPorId(Integer id) {
         return clienteRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Cliente no encontrado con id " + id));
+                .orElseThrow(() -> new ClienteNoEncontradoException("Cliente no encontrado con id " + id));
     }
 
     @Transactional

@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.iestp.sistemareciclaje.dao.ClienteRepository;
 import com.iestp.sistemareciclaje.dao.EntregaRepository;
+import com.iestp.sistemareciclaje.excepciones.ClienteNoEncontradoException;
 import com.iestp.sistemareciclaje.modelo.Cliente;
 import com.iestp.sistemareciclaje.modelo.Entrega;
 
@@ -47,7 +48,7 @@ public class EntregaService {
 
     private Cliente buscarCliente(Integer clienteId) {
         return clienteRepository.findById(clienteId)
-                .orElseThrow(() -> new RuntimeException("Cliente no encontrado con id " + clienteId));
+                .orElseThrow(() -> new ClienteNoEncontradoException("Cliente no encontrado con id " + clienteId));
     }
 
     private void validarPeso(Double peso) {
